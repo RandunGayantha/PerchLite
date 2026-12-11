@@ -16,9 +16,9 @@ use windows::Win32::Foundation::{HWND, LPARAM, RECT, WPARAM};
 use windows::Win32::Graphics::Gdi::{HMONITOR, MONITOR_DEFAULTTONEAREST, MonitorFromRect, MonitorFromWindow};
 use windows::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWinEvent};
 use windows::Win32::UI::WindowsAndMessaging::{
-    EVENT_OBJECT_LOCATIONCHANGE, EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_MINIMIZEEND, EVENT_SYSTEM_MINIMIZESTART, EnumWindows, GetForegroundWindow, GetWindowRect,
-    GetWindowThreadProcessId, IsIconic, IsWindowVisible, IsZoomed, OBJID_WINDOW, PostMessageW, WINEVENT_OUTOFCONTEXT,
-    WINEVENT_SKIPOWNPROCESS,
+    EVENT_OBJECT_LOCATIONCHANGE, EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_MINIMIZEEND, EVENT_SYSTEM_MINIMIZESTART, EnumWindows, GWL_STYLE, GetForegroundWindow,
+    GetWindowLongPtrW, GetWindowRect, GetWindowThreadProcessId, IsIconic, IsWindowVisible, IsZoomed, OBJID_WINDOW, PostMessageW, WINEVENT_OUTOFCONTEXT,
+    WINEVENT_SKIPOWNPROCESS, WS_CAPTION,
 };
 use windows::core::BOOL;
 
@@ -42,6 +42,9 @@ pub struct AppWindow {
     pub rect: RectI,
     pub class: String,
     pub zoomed: bool,
+    /// Has a title bar. Browsers in fullscreen (a video, F11) stay
+    /// maximised but drop it.
+    pub framed: bool,
 }
 
 /// (fullscreen, maximized) for a screen showing `windows`, front one first.
@@ -49,8 +52,9 @@ pub struct AppWindow {
 /// come and go over a maximised window without uncovering it.
 pub fn screen_state(windows: &[AppWindow], screen: RectI) -> (bool, bool) {
     // A maximized window can cover the whole monitor when no taskbar holds
-    // any of it; that is "maximized", not "fullscreen".
-    let fills = |w: &AppWindow| !w.zoomed && is_fullscreen(w.rect, screen, &w.class);
+    // any of it; that is "maximized", not "fullscreen", unless it has no
+    // title bar: then it is a browser's fullscreen video.
+    let fills = |w: &AppWindow| (!w.zoomed || !w.framed) && is_fullscreen(w.rect, screen, &w.class);
     // What is behind the desktop can't be seen.
     let windows = windows.split(|w| is_desktop(&w.class)).next().unwrap_or_default();
     (windows.first().is_some_and(fills), windows.iter().any(|w| w.zoomed || fills(w)))
@@ -88,7 +92,8 @@ pub fn app_windows(screen: RectI) -> Vec<AppWindow> {
             let f = facts(hwnd);
             let desktop = is_desktop(&f.class) && is_fullscreen(rect, walk.screen, "");
             if desktop || counts_as_task(&f) {
-                walk.found.push(AppWindow { rect, class: f.class, zoomed });
+                let framed = GetWindowLongPtrW(hwnd, GWL_STYLE) as u32 & WS_CAPTION.0 == WS_CAPTION.0;
+                walk.found.push(AppWindow { rect, class: f.class, zoomed, framed });
             }
         }
         BOOL(1)
@@ -206,7 +211,16 @@ mod tests {
     const SCREEN: RectI = RectI { left: 0, top: 0, right: 1920, bottom: 1080 };
 
     fn app(rect: RectI, zoomed: bool) -> AppWindow {
-        AppWindow { rect, class: "App".into(), zoomed }
+        AppWindow { rect, class: "App".into(), zoomed, framed: true }
+    }
+
+    #[test]
+    fn a_maximised_browser_showing_a_video_fullscreen_is_fullscreen() {
+        // Edge and Chrome stay maximised in fullscreen; only the title bar goes.
+        let video = AppWindow { framed: false, ..app(SCREEN, true) };
+        assert_eq!(screen_state(&[video], SCREEN), (true, true));
+        // The same window with its title bar, over a hidden taskbar, is only maximised.
+        assert_eq!(screen_state(&[app(SCREEN, true)], SCREEN), (false, true));
     }
 
     #[test]
