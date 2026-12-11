@@ -2,7 +2,6 @@
 // Modules are wired up task by task; remove this allow in Task 17.
 #![allow(dead_code)]
 
-mod ai;
 mod app;
 mod autostart;
 mod calendar;
@@ -18,6 +17,7 @@ mod log;
 mod monitors;
 mod music;
 mod net;
+mod network;
 mod panels;
 mod settings;
 mod shelf;

@@ -194,7 +194,7 @@ impl Default for Theme {
 
 /// Every tab, in the usual order.
 pub const PANELS: [&str; 14] = [
-    "music", "search", "ai", "calendar", "notes", "widgets", "wallpapers", "tools", "shelf", "taskmgr", "screentime", "clipboard", "notifications", "controls",
+    "music", "search", "network", "calendar", "notes", "widgets", "wallpapers", "tools", "shelf", "taskmgr", "screentime", "clipboard", "notifications", "controls",
 ];
 
 /// Which tabs there were when `panels` was written.

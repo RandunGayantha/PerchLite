@@ -13,7 +13,7 @@ use crate::ui::painter::Painter;
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
 pub enum PanelId {
     Music,
-    Ai,
+    Network,
     Calendar,
     Notes,
     Widgets,
@@ -32,7 +32,7 @@ impl PanelId {
     pub fn config_name(self) -> &'static str {
         match self {
             PanelId::Music => "music",
-            PanelId::Ai => "ai",
+            PanelId::Network => "network",
             PanelId::Calendar => "calendar",
             PanelId::Notes => "notes",
             PanelId::Widgets => "widgets",
@@ -51,7 +51,8 @@ impl PanelId {
     pub fn from_config_name(s: &str) -> Option<PanelId> {
         match s.to_ascii_lowercase().as_str() {
             "music" => Some(PanelId::Music),
-            "ai" => Some(PanelId::Ai),
+            // "ai" was the tab this one replaced: lists that name it keep its place.
+            "network" | "ai" => Some(PanelId::Network),
             "calendar" => Some(PanelId::Calendar),
             "notes" => Some(PanelId::Notes),
             "widgets" => Some(PanelId::Widgets),
@@ -71,7 +72,7 @@ impl PanelId {
     pub fn title(self) -> &'static str {
         match self {
             PanelId::Music => "Music",
-            PanelId::Ai => "AI",
+            PanelId::Network => "Network",
             PanelId::Calendar => "Calendar",
             PanelId::Notes => "Notes",
             PanelId::Widgets => "Widgets",
@@ -91,7 +92,7 @@ impl PanelId {
     pub fn glyph(self) -> char {
         match self {
             PanelId::Music => '\u{E8D6}',
-            PanelId::Ai => '\u{E99A}',
+            PanelId::Network => '\u{E774}',
             PanelId::Calendar => '\u{E787}',
             PanelId::Notes => '\u{E70B}',
             PanelId::Widgets => '\u{ECA5}',

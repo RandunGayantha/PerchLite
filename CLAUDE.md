@@ -73,7 +73,7 @@ comments and order stay.
 | `app.rs`, `layout.rs`, `presence.rs`, `monitors.rs` | the island: sizes, when it hides, goes slim or opens, which screen |
 | `window/` | the overlay window, tray icon, hotkeys, keyboard hooks, watching other windows |
 | `render/`, `ui/` | compositor visuals, devices, pictures; painter, tabs, text field, logos |
-| `music/`, `search/`, `ai/`, `calendar/` (with reminders), `notes/`, `widgets/`, `wallpaper/`, `tools/`, `shelf/`, `taskmgr/`, `screentime/`, `clipboard/`, `notifications/`, `controls/` | one per tab |
+| `music/`, `search/`, `network/`, `calendar/` (with reminders), `notes/`, `widgets/`, `wallpaper/`, `tools/`, `shelf/`, `taskmgr/`, `screentime/`, `clipboard/`, `notifications/`, `controls/` | one per tab |
 | `popups/` | volume, brightness, Caps Lock and so on, and keeping Windows' own popups away |
 | `preview/` | Space on a file in Explorer |
 | `taskbar/` | the dock |
@@ -86,6 +86,9 @@ Every file starts with a `//!` comment saying what it is for. Read that first.
 ## The dock
 
 `src/taskbar/`. A thread-local `Host` on the UI thread owns a `Bar` per screen.
+
+This build has no dock: the Taskbar page is gone from Settings and
+`DOCK = false` in `taskbar/mod.rs` keeps it from starting. The code stays.
 
 - **Speed** (`[taskbar] speed`): `IslandVisual::set_pace` scales its springs
   and fades; the bars get it from the config, popups from the thread-local
