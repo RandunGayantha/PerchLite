@@ -199,9 +199,9 @@ is installed only on a click.
 
 ## The Microsoft Store's copy
 
-Live since 2026-12-08: https://apps.microsoft.com/detail/9P2959VB9726. A new
-version is a GitHub release and one upload there (Partner Center, **Start
-update**, Packages), which only the owner can do.
+PerchLite is not in the Microsoft Store; it is released on GitHub only. The
+Store files below are PixelPerch's, whose Store identity belongs to its author.
+They are kept so the code stays the same as upstream, not to be published.
 
 `cargo --features store`, built and packed by `scripts\store.ps1` into
 `dist\PixelPerch-Store-<version>.msix`. It is unsigned: the Store signs it. What
