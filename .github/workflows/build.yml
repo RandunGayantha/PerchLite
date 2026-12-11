@@ -11,7 +11,9 @@ jobs:
       - run: rustup update stable && rustup default stable
       - run: cargo test --quiet
       - run: cargo build --release
+      # The same exe: a name with "setup" in it opens the install window.
+      - run: Copy-Item target/release/pixelperch.exe PixelPerch-Setup.exe
       - uses: actions/upload-artifact@v4
         with:
-          name: pixelperch
-          path: target/release/pixelperch.exe
+          name: PixelPerch-Setup
+          path: PixelPerch-Setup.exe
