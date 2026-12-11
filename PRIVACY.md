@@ -1,11 +1,12 @@
 # Privacy
 
-Last changed: 9 December 2026. This is for PixelPerch from the Microsoft Store
-and from GitHub.
+Last changed: 11 December 2026. This is for PerchLite, a modified version of
+[PixelPerch](https://github.com/Rover1218/PixelPerch), from
+[its GitHub page](https://github.com/RandunGayantha/PerchLite).
 
-**In short:** PixelPerch has no account, no advertising and no tracking. Its
-maker, Rover1218, receives nothing about you. What the app keeps stays on your
-PC.
+**In short:** PerchLite has no account, no advertising and no tracking. Its
+maker, RandunGayantha, receives nothing about you, and neither does the
+PixelPerch author. What the app keeps stays on your PC.
 
 ## What the app uses on your PC
 
@@ -14,6 +15,7 @@ PC.
 | What you copy | the clipboard history | at most 200 items unless you choose another number, until you delete them |
 | Your notifications, if Windows gives it access | to show them in the island | not saved |
 | Which app is in front and which run behind it | screen time: names of apps and minutes | at most 14 days |
+| How much your network adapters have sent and received, and the adapter's name and link speed | the Network tab, only while it is open | not saved |
 | Wi-Fi networks nearby, when you open their list | to show and join them. Windows counts this as your location and asks you first | not saved |
 | What plays on your PC | the music tab | not saved |
 | Notes and reminders you write | to show them and remind you | until you delete them; reminders until a week after their time |
@@ -23,13 +25,8 @@ PC.
 | The last things you opened from Search | to offer them again | the last 10 |
 
 All of it is in the app's own data folder on your PC, and so are your settings,
-with the place you typed for the weather.
-
-In the copy from the Microsoft Store, text that is kept (clipboard, notes,
-reminders, screen time, the shelf and Search) is encrypted for your Windows
-account. Copies from password managers are left out unless you switch them on.
-In the copy from GitHub, copies from password managers are encrypted, and you
-can leave them out. Pictures and settings are ordinary files in both.
+with the place you typed for the weather. Copies from password managers are
+encrypted, and you can leave them out. Pictures and settings are ordinary files.
 
 ## What goes online
 
@@ -40,15 +37,11 @@ can leave them out. Pictures and settings are ordinary files in both.
 | [LRCLIB](https://lrclib.net) | while music plays, with "Synced lyrics" on (off at first) | the song's title and artist |
 | Your calendar's service (Google Calendar, Outlook, Todoist) | every half hour, once you pasted a calendar's link in Settings | a request for that calendar, by its link |
 | Google | only when you pick "Search the web for …", in your browser | the words you typed |
-| GitHub | only the copy from GitHub: every ten minutes, with "Look for updates" on | a request for the newest version |
+| GitHub (PerchLite's repository) | every ten minutes, with "Look for updates" on | a request for the newest version |
 
+The Network tab measures nothing online: it only reads Windows' own counters.
 As with any website, these services see your internet address, and their own
 privacy rules apply. Nothing is sold or given to anyone else.
-
-Microsoft runs the Store and has
-[its own privacy statement](https://privacy.microsoft.com/privacystatement). It
-shows the maker of an app totals, such as how often it was installed or crashed,
-but not who you are.
 
 ## What you can do
 
@@ -57,10 +50,9 @@ but not who you are.
 - Take back the access to notifications in Windows' Settings, under Privacy &
   security, Notifications.
 - Delete single entries or everything in each tab, or delete the data folder.
-- Uninstalling the copy from the Store deletes its data, screenshots too: copy
-  the ones you want to keep first. The one from GitHub asks whether to.
+- Uninstalling asks whether to delete the data too.
 
 ## Questions
 
-[Open an issue](https://github.com/Rover1218/PixelPerch/issues). Don't put
+[Open an issue](https://github.com/RandunGayantha/PerchLite/issues). Don't put
 anything private in it: everyone can read it.

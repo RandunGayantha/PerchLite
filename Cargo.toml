@@ -1,10 +1,10 @@
 [package]
 name = "pixelperch"
-version = "1.2.6"
-authors = ["Rover1218"]
-description = "A light Dynamic-Island-style notch and dock for Windows 11"
+version = "1.0.0"
+authors = ["Rover1218", "RandunGayantha"]
+description = "PerchLite: a light Dynamic-Island-style notch for Windows 11, modified from PixelPerch"
 license = "MIT"
-repository = "https://github.com/Rover1218/PixelPerch"
+repository = "https://github.com/RandunGayantha/PerchLite"
 edition = "2024"
 
 [dependencies]

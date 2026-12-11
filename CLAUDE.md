@@ -1,4 +1,10 @@
-# PixelPerch: notes for coding agents and contributors
+# PerchLite: notes for coding agents and contributors
+
+PerchLite is a modified version of [PixelPerch](https://github.com/Rover1218/PixelPerch)
+by Rover1218. Most of this file is PixelPerch's and still true; the program
+file keeps the name `pixelperch.exe` because the signed notifications package
+(`package\pixelperch.msix`, `setup/identity.rs`) names it. Updates come from
+RandunGayantha/PerchLite, signed with the key in `..\PerchLite-Keys`.
 
 A Dynamic-Island-style notch and a taskbar replacement ("the dock") for
 Windows 11. One Rust program of about 2 MB, no framework, no web view. The

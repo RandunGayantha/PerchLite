@@ -40,7 +40,7 @@ pub struct NetworkPanel {
     /// Bits per second between the last two readings; None until there are two
     /// close enough together.
     speed: Option<(u64, u64)>,
-    /// Bytes moved since PixelPerch started.
+    /// Bytes moved since PerchLite started.
     session: (u64, u64),
     down: History,
     up: History,

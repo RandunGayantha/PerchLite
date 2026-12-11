@@ -1,4 +1,4 @@
-# Builds pixelperch.exe on GitHub's Windows machine (it has Rust and MSVC).
+# Builds PerchLite-Setup.exe on GitHub's Windows machine (it has Rust and MSVC).
 name: build
 on:
   push:
@@ -12,8 +12,8 @@ jobs:
       - run: cargo test --quiet
       - run: cargo build --release
       # The same exe: a name with "setup" in it opens the install window.
-      - run: Copy-Item target/release/pixelperch.exe PixelPerch-Setup.exe
+      - run: Copy-Item target/release/pixelperch.exe PerchLite-Setup.exe
       - uses: actions/upload-artifact@v4
         with:
-          name: PixelPerch-Setup
-          path: PixelPerch-Setup.exe
+          name: PerchLite-Setup
+          path: PerchLite-Setup.exe
