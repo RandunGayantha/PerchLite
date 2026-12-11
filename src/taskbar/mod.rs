@@ -104,6 +104,10 @@ enum Mode {
     Preview,
 }
 
+/// This build has no dock: Windows' own taskbar always stays, whatever
+/// config.toml says.
+const DOCK: bool = false;
+
 /// `preview` wins over `enabled`, so a look never hides Windows' bar.
 fn mode_of(t: &TaskbarCfg) -> Option<Mode> {
     if t.preview {
@@ -275,7 +279,7 @@ pub fn sync(cfg: &Config, dev: &RenderDevice, tx: &EventSender) {
 }
 
 fn sync_slot(slot: &mut Option<Host>, cfg: &Config, dev: &RenderDevice, tx: &EventSender) {
-    let want = mode_of(&cfg.taskbar);
+    let want = if DOCK { mode_of(&cfg.taskbar) } else { None };
     if let Some(h) = slot.as_mut()
         && Some(h.mode) == want
         && same_bars(&h.cfg, &cfg.taskbar)
