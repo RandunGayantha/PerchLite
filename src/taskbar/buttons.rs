@@ -754,7 +754,7 @@ mod tests {
             ["pin".to_string(), pkg.clone(), r"C:\x.exe".to_string()]
         );
         // Ours (any letter case): the program first.
-        assert_eq!(icon_order(None, Some(pkg), r"e:\APP\PerchLite.exe", own)[0], r"e:\APP\PerchLite.exe");
+        assert_eq!(icon_order(None, Some(pkg), r"e:\APP\PixelPerch.exe", own)[0], r"e:\APP\PixelPerch.exe");
     }
 
     #[test]
